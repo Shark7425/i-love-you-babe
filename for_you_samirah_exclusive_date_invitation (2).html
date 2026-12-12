@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For You, Samirah ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #0a0508;
+      --bg-burgundy: #160810;
+      --gold-primary: #e5c158;
+      --gold-light: #f9e7a8;
+      --gold-dark: #9e7b24;
+      --rose-gold: #e8a598;
+      --velvet-red: #3d0c1c;
+      --velvet-deep: #22050f;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 25%, #230a16 0%, #11050b 55%, #070305 100%);
+      color: #f7f1ee;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Ambient Golden Dust Canvas */
+    #dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Interactive Finger/Cursor Stardust Trail Canvas */
+    #trail-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    /* Luxurious Golden Silk Wiper Overlay */
+    #golden-wiper {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      pointer-events: none;
+      transform: translateX(-125%) skewX(-14deg);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(38, 10, 21, 0.92) 15%,
+        rgba(229, 193, 88, 0.95) 45%,
+        #fff7d6 50%,
+        rgba(229, 193, 88, 0.95) 55%,
+        rgba(24, 6, 13, 0.96) 85%,
+        transparent 100%
+      );
+      box-shadow: 0 0 80px rgba(249, 231, 168, 0.75);
+      opacity: 0;
+    }
+
+    @keyframes wiperSweep {
+      0% {
+        opacity: 1;
+        transform: translateX(-125%) skewX(-14deg);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(0%) skewX(-8deg) scaleX(1.35);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(125%) skewX(-14deg);
+      }
+    }
+
+    #golden-wiper.sweeping {
+      animation: wiperSweep 1.25s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+
+    /* Glassmorphism Luxury Cards */
+    .luxury-glass {
+      background: linear-gradient(145deg, rgba(34, 11, 22, 0.78), rgba(14, 5, 10, 0.88));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(229, 193, 88, 0.25);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(249, 231, 168, 0.15);
+    }
+
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #f9e7a8 0%, #e5c158 45%, #c89d3c 75%, #f9e7a8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f3dc92 0%, #d8ae47 50%, #b58927 100%);
+      color: #16070c;
+      font-weight: 600;
+      box-shadow: 0 10px 28px -6px rgba(229, 193, 88, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px -4px rgba(229, 193, 88, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+      filter: brightness(1.05);
+    }
+
+    .gold-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Stage Transitions */
+    .stage {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      z-index: 10;
+    }
+
+    .stage.active {
+      display: flex;
+    }
+
+    .stage.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= STAGE 1: BREATHING LUXURY GIFT BOX ================= */
+    @keyframes giftBreathe {
+      0%, 100% {
+        transform: scale(1) translateY(0px);
+        filter: drop-shadow(0 18px 35px rgba(229, 193, 88, 0.18));
+      }
+      50% {
+        transform: scale(1.055) translateY(-6px);
+        filter: drop-shadow(0 26px 50px rgba(229, 193, 88, 0.42));
+      }
+    }
+
+    @keyframes haloPulse {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.92);
+      }
+      50% {
+        opacity: 0.75;
+        transform: scale(1.12);
+      }
+    }
+
+    .gift-wrapper {
+      animation: giftBreathe 3.8s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.5s ease;
+    }
+
+    .gift-halo {
+      animation: haloPulse 3.8s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(229, 193, 88, 0.32) 0%, rgba(232, 165, 152, 0.1) 45%, transparent 72%);
+    }
+
+    /* Gift Unwrapping Animation */
+    @keyframes boxShake {
+      0% { transform: scale(1.04) rotate(0deg); }
+      10% { transform: scale(1.06) rotate(-4deg) translate(-4px, 2px); }
+      20% { transform: scale(1.08) rotate(5deg) translate(5px, -3px); }
+      30% { transform: scale(1.1) rotate(-6deg) translate(-6px, 3px); }
+      40% { transform: scale(1.12) rotate(7deg) translate(7px, -4px); }
+      50% { transform: scale(1.14) rotate(-8deg) translate(-8px, 2px); }
+      60% { transform: scale(1.16) rotate(8deg) translate(8px, -3px); }
+      70% { transform: scale(1.18) rotate(-9deg) translate(-9px, 4px); }
+      80% { transform: scale(1.2) rotate(9deg) translate(9px, -2px); }
+      90% { transform: scale(1.22) rotate(-6deg) scale(1.24); }
+      100% { transform: scale(1.26) rotate(0deg); }
+    }
+
+    @keyframes shockwaveExpand {
+      0% {
+        opacity: 0.95;
+        transform: scale(0.25);
+        border-width: 6px;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(3.6);
+        border-width: 1px;
+      }
+    }
+
+    .gift-wrapper.shaking {
+      animation: boxShake 0.78s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+      filter: drop-shadow(0 0 42px rgba(249, 231, 168, 0.85));
+    }
+
+    .gift-wrapper.unwrapping {
+      animation: none;
+    }
+
+    .gift-shockwave {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 9999px;
+      border: 4px solid #f9e7a8;
+      box-shadow: 0 0 35px rgba(229, 193, 88, 0.9), inset 0 0 25px rgba(249, 231, 168, 0.7);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gift-wrapper.unwrapping .gift-shockwave {
+      animation: shockwaveExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .gift-lid {
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
+      transform-origin: center bottom;
+    }
+
+    .gift-wrapper.unwrapping .gift-lid {
+      transform: translate(-55px, -165px) rotate(-32deg) scale(1.15);
+      opacity: 0;
+    }
+
+    .gift-bow {
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+    }
+
+    .gift-wrapper.unwrapping .gift-bow {
+      transform: translate(65px, -195px) rotate(28deg) scale(1.35);
+      opacity: 0;
+    }
+
+    .gift-base {
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+    }
+
+    .gift-wrapper.unwrapping .gift-base {
+      transform: scale(1.38) translateY(30px);
+      opacity: 0;
+    }
+
+    .gift-glow-burst {
+      opacity: 0;
+      transform: scale(0.3);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s ease;
+    }
+
+    .gift-wrapper.unwrapping .gift-glow-burst {
+      opacity: 1;
+      transform: scale(3.4);
+    }
+
+    /* ================= STAGE 2: DODGING NO BUTTON ================= */
+    #no-btn {
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    /* ================= STAGE 3: LOCK & 3-KEY SHELL GAME ================= */
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-3deg); }
+      40% { transform: translateX(8px) rotate(3deg); }
+      60% { transform: translateX(-6px) rotate(-2deg); }
+      80% { transform: translateX(6px) rotate(2deg); }
+    }
+
+    .shake-wrong {
+      animation: shakeGentle 0.55s ease-in-out;
+    }
+
+    .key-slot {
+      transition: transform 0.48s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      will-change: transform;
+    }
+
+    .key-glow svg {
+      filter: drop-shadow(0 0 14px rgba(249, 231, 168, 0.95)) drop-shadow(0 0 28px rgba(229, 193, 88, 0.8));
+      transform: scale(1.12);
+    }
+
+    .key-card {
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .key-card.selectable:hover {
+      transform: translateY(-6px) scale(1.04);
+      border-color: rgba(229, 193, 88, 0.75);
+      box-shadow: 0 12px 30px rgba(229, 193, 88, 0.25);
+    }
+
+    .key-card.selectable:active {
+      transform: scale(0.96);
+    }
+
+    #padlock-shackle {
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: 28px 34px;
+    }
+
+    .lock-unlocked #padlock-shackle {
+      transform: translateY(-10px) rotate(-22deg);
+    }
+
+    /* ================= OPENING DOUBLE-DOOR TRANSITION ================= */
+    #door-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      display: none;
+      perspective: 1600px;
+    }
+
+    #door-overlay.active {
+      display: flex;
+    }
+
+    .velvet-door {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(160deg, #240813 0%, #120409 60%, #090205 100%);
+      position: relative;
+      transition: transform 1.45s cubic-bezier(0.65, 0, 0.35, 1);
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+    }
+
+    .door-left {
+      transform-origin: left center;
+      border-right: 2px solid rgba(229, 193, 88, 0.55);
+      justify-content: flex-end;
+    }
+
+    .door-right {
+      transform-origin: right center;
+      border-left: 2px solid rgba(229, 193, 88, 0.55);
+      justify-content: flex-start;
+    }
+
+    .door-panel-trim {
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(229, 193, 88, 0.28);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    #door-overlay.open .door-left {
+      transform: rotateY(-105deg);
+    }
+
+    #door-overlay.open .door-right {
+      transform: rotateY(105deg);
+    }
+
+    /* ================= SELECTABLE OPTION CARDS ================= */
+    .choice-card {
+      background: rgba(25, 9, 17, 0.72);
+      border: 1px solid rgba(229, 193, 88, 0.2);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .choice-card:hover {
+      border-color: rgba(229, 193, 88, 0.55);
+      background: rgba(38, 13, 25, 0.85);
+      transform: translateY(-2px);
+    }
+
+    .choice-card.selected {
+      background: linear-gradient(145deg, rgba(58, 20, 38, 0.92), rgba(28, 9, 18, 0.95));
+      border-color: #e5c158;
+      box-shadow: 0 10px 30px -8px rgba(229, 193, 88, 0.35), inset 0 0 0 1px rgba(229, 193, 88, 0.3);
+    }
+
+    .expandable-when {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, margin-top 0.35s ease;
+    }
+
+    .choice-card.selected .expandable-when.has-input {
+      max-height: 140px;
+      opacity: 1;
+      margin-top: 12px;
+    }
+
+    /* Golden Shimmering Metallic VIP Card */
+    @keyframes goldShimmer {
+      0% { transform: translateX(-150%) skewX(-22deg); }
+      55%, 100% { transform: translateX(250%) skewX(-22deg); }
+    }
+
+    .golden-vip-card {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 248, 214, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 85% 88%, rgba(229, 193, 88, 0.22) 0%, transparent 50%),
+        linear-gradient(135deg, #3b2408 0%, #6d4912 22%, #b6862c 48%, #7b5314 74%, #2a1805 100%);
+      border: 1.5px solid rgba(255, 241, 184, 0.78);
+      box-shadow:
+        0 28px 65px -12px rgba(0, 0, 0, 0.92),
+        0 0 40px -5px rgba(229, 193, 88, 0.42),
+        inset 0 1px 2px rgba(255, 252, 232, 0.75),
+        inset 0 -2px 6px rgba(34, 18, 3, 0.85);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+    }
+
+    .golden-vip-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(255, 243, 196, 0.45);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .golden-vip-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 48%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 250, 224, 0.08) 25%,
+        rgba(255, 252, 235, 0.42) 50%,
+        rgba(255, 250, 224, 0.08) 75%,
+        transparent 100%
+      );
+      animation: goldShimmer 4.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .foil-pill {
+      background: rgba(24, 13, 3, 0.58);
+      border: 1px solid rgba(255, 240, 182, 0.38);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-dvh px-4 py-8 selection:bg-[#e5c158] selection:text-[#16070c]">
+
+  <!-- Ambient Golden Dust Particle Layer -->
+  <canvas id="dust-canvas"></canvas>
+
+  <!-- Interactive Cursor & Finger-Slide Stardust Trail Layer -->
+  <canvas id="trail-canvas"></canvas>
+
+  <!-- Golden Silk Wiper Transition Overlay -->
+  <div id="golden-wiper" aria-hidden="true"></div>
+
+  <!-- Opening Double-Door Transition Overlay -->
+  <div id="door-overlay" aria-hidden="true">
+    <div class="velvet-door door-left">
+      <div class="door-panel-trim"></div>
+      <div class="w-4 h-16 rounded-l-full border border-[#e5c158]/60 bg-[#e5c158]/15 mr-3 flex items-center justify-center">
+        <div class="w-1.5 h-8 rounded-full bg-[#e5c158]"></div>
+      </div>
+    </div>
+    <div class="velvet-door door-right">
+      <div class="door-panel-trim"></div>
+      <div class="w-4 h-16 rounded-r-full border border-[#e5c158]/60 bg-[#e5c158]/15 ml-3 flex items-center justify-center">
+        <div class="w-1.5 h-8 rounded-full bg-[#e5c158]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Interactive Container -->
+  <main class="w-full max-w-lg mx-auto relative z-10 flex flex-col items-center justify-center">
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 1: THE BREATHING LUXURY GIFT BOX                                -->
+    <!-- ===================================================================== -->
+    <section id="stage-1" class="stage active visible flex-col items-center text-center w-full py-6">
+      <p class="uppercase tracking-[0.32em] text-[11px] sm:text-xs text-[#e8a598]/90 mb-3 font-medium">
+        Private Delivery • Exclusive
+      </p>
+      <h1 class="font-serif-luxury text-4xl sm:text-5xl font-semibold gold-text-gradient tracking-wide mb-2">
+        For You, My Love
+      </h1>
+      <p class="text-sm text-[#d6c5c9]/80 max-w-xs mx-auto mb-10 font-light">
+        A little piece of my heart, wrapped just for Samirah.
+      </p>
+
+      <!-- Interactive 3D-Styled Luxury Gift Box -->
+      <div id="gift-box-trigger" role="button" tabindex="0" aria-label="Tap to open your gift" class="gift-wrapper relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center select-none">
+        <!-- Soft Golden Halo -->
+        <div class="gift-halo absolute inset-0 rounded-full pointer-events-none"></div>
+        <!-- Expanding Shockwave Ring on Burst -->
+        <div class="gift-shockwave"></div>
+        <!-- Burst Light on Open -->
+        <div class="gift-glow-burst absolute w-32 h-32 rounded-full bg-gradient-to-tr from-[#e5c158] via-[#fff3c4] to-[#e8a598] blur-xl pointer-events-none"></div>
+
+        <!-- Custom SVG Velvet & Champagne Gold Gift Box -->
+        <svg viewBox="0 0 260 260" class="w-full h-full relative z-10 overflow-visible">
+          <defs>
+            <linearGradient id="velvetBox" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4e0f24" />
+              <stop offset="55%" stop-color="#2c0714" />
+              <stop offset="100%" stop-color="#18030a" />
+            </linearGradient>
+            <linearGradient id="velvetLid" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#61142e" />
+              <stop offset="100%" stop-color="#310816" />
+            </linearGradient>
+            <linearGradient id="silkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff0b8" />
+              <stop offset="45%" stop-color="#e5c158" />
+              <stop offset="100%" stop-color="#9c7521" />
+            </linearGradient>
+            <linearGradient id="silkGoldDark" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#d4aa42" />
+              <stop offset="100%" stop-color="#7c5912" />
+            </linearGradient>
+          </defs>
+
+          <!-- Ground Shadow -->
+          <ellipse cx="130" cy="232" rx="76" ry="12" fill="rgba(0,0,0,0.65)" />
+
+          <!-- Box Base -->
+          <g class="gift-base">
+            <rect x="52" y="114" width="156" height="112" rx="12" fill="url(#velvetBox)" stroke="rgba(229,193,88,0.35)" stroke-width="1.2" />
+            <!-- Subtle Velvet Inner Shadow under Lid -->
+            <rect x="52" y="114" width="156" height="14" fill="rgba(0,0,0,0.45)" />
+            <!-- Vertical Gold Silk Ribbon -->
+            <rect x="115" y="114" width="30" height="112" fill="url(#silkGold)" />
+            <line x1="118" y1="114" x2="118" y2="226" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+            <line x1="142" y1="114" x2="142" y2="226" stroke="rgba(124,89,18,0.6)" stroke-width="1" />
+          </g>
+
+          <!-- Box Lid -->
+          <g class="gift-lid">
+            <rect x="44" y="84" width="172" height="34" rx="9" fill="url(#velvetLid)" stroke="rgba(229,193,88,0.48)" stroke-width="1.3" />
+            <!-- Lid Vertical Ribbon -->
+            <rect x="115" y="84" width="30" height="34" fill="url(#silkGold)" />
+          </g>
+
+          <!-- Luxury Silk Bow -->
+          <g class="gift-bow">
+            <!-- Left Loop -->
+            <path d="M126 84 C95 45, 55 58, 72 84 C82 96, 114 88, 126 84 Z" fill="url(#silkGold)" stroke="#9c7521" stroke-width="1" />
+            <path d="M120 82 C98 58, 74 66, 84 81 C92 89, 112 85, 120 82 Z" fill="url(#silkGoldDark)" opacity="0.55" />
+            <!-- Right Loop -->
+            <path d="M134 84 C165 45, 205 58, 188 84 C178 96, 146 88, 134 84 Z" fill="url(#silkGold)" stroke="#9c7521" stroke-width="1" />
+            <path d="M140 82 C162 58, 186 66, 176 81 C168 89, 148 85, 140 82 Z" fill="url(#silkGoldDark)" opacity="0.55" />
+            <!-- Ribbon Tails -->
+            <path d="M123 86 L98 110 L110 112 L127 90 Z" fill="url(#silkGoldDark)" />
+            <path d="M137 86 L162 110 L150 112 L133 90 Z" fill="url(#silkGoldDark)" />
+            <!-- Center Knot -->
+            <rect x="118" y="73" width="24" height="18" rx="6" fill="url(#silkGold)" stroke="#fff3c4" stroke-width="0.9" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Tap Prompt -->
+      <div class="mt-8 flex flex-col items-center gap-2">
+        <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#e5c158]/35 bg-[#e5c158]/10 text-[#f9e7a8] text-xs tracking-[0.2em] uppercase animate-pulse">
+          Tap the gift to unwrap
+        </span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 2: ROMANTIC INTRO NOTE & DODGING "NO" BUTTON                    -->
+    <!-- ===================================================================== -->
+    <section id="stage-2" class="stage flex-col items-center w-full">
+      <div class="luxury-glass rounded-3xl p-7 sm:p-10 w-full text-center relative overflow-hidden">
+        <div class="w-12 h-12 rounded-full mx-auto mb-5 border border-[#e5c158]/40 bg-[#e5c158]/10 flex items-center justify-center text-[#e5c158]">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+
+        <p class="uppercase tracking-[0.28em] text-[11px] text-[#e8a598] mb-2">My Dearest Samirah</p>
+        <h2 class="font-serif-luxury text-3xl sm:text-4xl font-semibold gold-text-gradient mb-5 leading-tight">
+          Every moment with you feels effortless.
+        </h2>
+
+        <p class="text-sm sm:text-base text-[#ebd9dd]/90 leading-relaxed font-light mb-5">
+          From the way your smile lights up my entire day to how peaceful everything feels whenever I’m around you—you mean more to me than words can ever capture. I wanted to do something special, just for you.
+        </p>
+
+        <div class="h-px w-24 mx-auto bg-gradient-to-r from-transparent via-[#e5c158]/50 to-transparent my-6"></div>
+
+        <p class="font-serif-luxury italic text-2xl sm:text-3xl text-[#f9e7a8] mb-8">
+          Should I continue?
+        </p>
+
+        <!-- Interactive Button Arena -->
+        <div id="dodge-arena" class="relative min-h-[110px] flex items-center justify-center gap-4 sm:gap-6">
+          <button id="yes-continue-btn" type="button" class="gold-btn px-8 py-3.5 rounded-full text-sm sm:text-base tracking-wider uppercase cursor-pointer z-20">
+            Yes, Continue ✨
+          </button>
+
+          <button id="no-btn" type="button" class="px-6 py-3 rounded-full border border-[#e8a598]/35 bg-[#230914]/90 text-[#d6c5c9] text-sm tracking-wide cursor-pointer z-10">
+            No
+          </button>
+        </div>
+
+        <p id="dodge-whisper" class="text-xs text-[#e8a598]/80 italic mt-3 min-h-[18px] transition-opacity duration-300"></p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 3: THE LOCK & 3-KEY SHELL GAME                                  -->
+    <!-- ===================================================================== -->
+    <section id="stage-3" class="stage flex-col items-center w-full">
+      <div class="luxury-glass rounded-3xl p-7 sm:p-9 w-full text-center">
+        <p class="uppercase tracking-[0.28em] text-[11px] text-[#e8a598] mb-2">One Little Secret</p>
+        <h2 class="font-serif-luxury text-3xl sm:text-4xl font-semibold gold-text-gradient mb-2">
+          Unlock My Heart
+        </h2>
+        <p id="key-instruction" class="text-sm text-[#d6c5c9]/85 font-light mb-7 min-h-[40px] flex items-center justify-center">
+          Watch closely as the golden key locks the vault...
+        </p>
+
+        <!-- Luxury Padlock Stage -->
+        <div class="relative flex justify-center items-center mb-10">
+          <div class="w-28 h-28 rounded-full bg-[#e5c158]/10 border border-[#e5c158]/25 flex items-center justify-center shadow-[0_0_40px_rgba(229,193,88,0.15)]">
+            <svg id="padlock-svg" viewBox="0 0 80 90" class="w-16 h-18 overflow-visible">
+              <defs>
+                <linearGradient id="lockGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0b8" />
+                  <stop offset="50%" stop-color="#e5c158" />
+                  <stop offset="100%" stop-color="#966e1b" />
+                </linearGradient>
+              </defs>
+              <!-- Shackle -->
+              <path id="padlock-shackle" d="M24 38 V24 C24 13, 56 13, 56 24 V38" fill="none" stroke="url(#lockGold)" stroke-width="6" stroke-linecap="round" />
+              <!-- Lock Body -->
+              <rect x="16" y="36" width="48" height="42" rx="10" fill="url(#lockGold)" stroke="#fff3c4" stroke-width="1" />
+              <!-- Inner Velvet Keyhole Plate -->
+              <circle cx="40" cy="54" r="5" fill="#1e0610" />
+              <path d="M38 56 L36 67 H44 L42 56 Z" fill="#1e0610" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 3 Keys Row -->
+        <div id="keys-container" class="grid grid-cols-3 gap-3 sm:gap-5 max-w-sm mx-auto relative">
+          <!-- Key Slot 0 -->
+          <div class="key-slot" data-slot="0">
+            <div class="key-card rounded-2xl border border-[#e5c158]/25 bg-[#1b0710]/85 py-5 px-2 flex flex-col items-center justify-center gap-2 select-none" data-key-id="0">
+              <svg viewBox="0 0 48 84" class="w-10 h-16 transition-transform duration-300">
+                <circle cx="24" cy="20" r="13" fill="none" stroke="#e5c158" stroke-width="4" />
+                <circle cx="24" cy="20" r="5" fill="none" stroke="#f9e7a8" stroke-width="1.5" />
+                <rect x="21.5" y="33" width="5" height="38" rx="2.5" fill="#e5c158" />
+                <rect x="26.5" y="54" width="8" height="4" rx="1" fill="#e5c158" />
+                <rect x="26.5" y="63" width="10" height="4.5" rx="1" fill="#e5c158" />
+              </svg>
+              <span class="text-[11px] uppercase tracking-widest text-[#d6c5c9]/70 key-label">Key I</span>
+            </div>
+          </div>
+
+          <!-- Key Slot 1 -->
+          <div class="key-slot" data-slot="1">
+            <div class="key-card rounded-2xl border border-[#e5c158]/25 bg-[#1b0710]/85 py-5 px-2 flex flex-col items-center justify-center gap-2 select-none" data-key-id="1">
+              <svg viewBox="0 0 48 84" class="w-10 h-16 transition-transform duration-300">
+                <circle cx="24" cy="20" r="13" fill="none" stroke="#e5c158" stroke-width="4" />
+                <circle cx="24" cy="20" r="5" fill="none" stroke="#f9e7a8" stroke-width="1.5" />
+                <rect x="21.5" y="33" width="5" height="38" rx="2.5" fill="#e5c158" />
+                <rect x="26.5" y="54" width="8" height="4" rx="1" fill="#e5c158" />
+                <rect x="26.5" y="63" width="10" height="4.5" rx="1" fill="#e5c158" />
+              </svg>
+              <span class="text-[11px] uppercase tracking-widest text-[#d6c5c9]/70 key-label">Key II</span>
+            </div>
+          </div>
+
+          <!-- Key Slot 2 -->
+          <div class="key-slot" data-slot="2">
+            <div class="key-card rounded-2xl border border-[#e5c158]/25 bg-[#1b0710]/85 py-5 px-2 flex flex-col items-center justify-center gap-2 select-none" data-key-id="2">
+              <svg viewBox="0 0 48 84" class="w-10 h-16 transition-transform duration-300">
+                <circle cx="24" cy="20" r="13" fill="none" stroke="#e5c158" stroke-width="4" />
+                <circle cx="24" cy="20" r="5" fill="none" stroke="#f9e7a8" stroke-width="1.5" />
+                <rect x="21.5" y="33" width="5" height="38" rx="2.5" fill="#e5c158" />
+                <rect x="26.5" y="54" width="8" height="4" rx="1" fill="#e5c158" />
+                <rect x="26.5" y="63" width="10" height="4.5" rx="1" fill="#e5c158" />
+              </svg>
+              <span class="text-[11px] uppercase tracking-widest text-[#d6c5c9]/70 key-label">Key III</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="key-feedback" class="text-xs text-[#e8a598] mt-6 min-h-[20px] font-medium"></p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 4: STYLISH DATE INVITATION & "WHEN" SELECTOR                    -->
+    <!-- ===================================================================== -->
+    <section id="stage-4" class="stage flex-col items-center w-full">
+      <div class="luxury-glass rounded-3xl p-6 sm:p-9 w-full">
+        <div class="text-center mb-6">
+          <p class="uppercase tracking-[0.28em] text-[11px] text-[#e8a598] mb-2">Behind Closed Doors</p>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl font-semibold gold-text-gradient leading-tight mb-2">
+            Will you go out on a date with me, Samirah?
+          </h2>
+          <p class="text-xs sm:text-sm text-[#d6c5c9]/80 font-light">
+            Tell me when I get the honor of stealing you away...
+          </p>
+        </div>
+
+        <!-- Timing Options -->
+        <div id="when-options" class="space-y-3">
+          <!-- Today -->
+          <div class="choice-card rounded-2xl p-4" data-when="Today" data-needs-when="false">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-serif-luxury text-xl text-[#f9e7a8] font-semibold">Today</h3>
+                <p class="text-xs text-[#d6c5c9]/75 font-light">Spontaneous magic—because I can’t wait to see you.</p>
+              </div>
+              <span class="w-5 h-5 rounded-full border border-[#e5c158]/50 flex items-center justify-center check-dot"></span>
+            </div>
+          </div>
+
+          <!-- Tomorrow -->
+          <div class="choice-card rounded-2xl p-4" data-when="Tomorrow" data-needs-when="false">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-serif-luxury text-xl text-[#f9e7a8] font-semibold">Tomorrow</h3>
+                <p class="text-xs text-[#d6c5c9]/75 font-light">Just enough time to count down the hours until you’re mine for the evening.</p>
+              </div>
+              <span class="w-5 h-5 rounded-full border border-[#e5c158]/50 flex items-center justify-center check-dot"></span>
+            </div>
+          </div>
+
+          <!-- Next Week (with stylish inline When?) -->
+          <div class="choice-card rounded-2xl p-4" data-when="Next Week" data-needs-when="true">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-serif-luxury text-xl text-[#f9e7a8] font-semibold">Next Week</h3>
+                <p class="text-xs text-[#d6c5c9]/75 font-light">Something dreamy on the horizon to look forward to all week.</p>
+              </div>
+              <span class="w-5 h-5 rounded-full border border-[#e5c158]/50 flex items-center justify-center check-dot"></span>
+            </div>
+            <div class="expandable-when has-input">
+              <label class="block text-[11px] uppercase tracking-wider text-[#e8a598] mb-1.5">When next week feels most magical?</label>
+              <input type="text" class="when-detail-input w-full rounded-xl bg-[#12040a]/90 border border-[#e5c158]/35 px-3.5 py-2.5 text-sm text-[#f7f1ee] placeholder-[#d6c5c9]/40 focus:outline-none focus:border-[#e5c158]" placeholder="e.g., Friday evening or Saturday sunset..." />
+            </div>
+          </div>
+
+          <!-- Next Month (with stylish inline When?) -->
+          <div class="choice-card rounded-2xl p-4" data-when="Next Month" data-needs-when="true">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-serif-luxury text-xl text-[#f9e7a8] font-semibold">Next Month</h3>
+                <p class="text-xs text-[#d6c5c9]/75 font-light">A date worth dressing up for and anticipating every single day.</p>
+              </div>
+              <span class="w-5 h-5 rounded-full border border-[#e5c158]/50 flex items-center justify-center check-dot"></span>
+            </div>
+            <div class="expandable-when has-input">
+              <label class="block text-[11px] uppercase tracking-wider text-[#e8a598] mb-1.5">When next month should I clear my whole schedule?</label>
+              <input type="text" class="when-detail-input w-full rounded-xl bg-[#12040a]/90 border border-[#e5c158]/35 px-3.5 py-2.5 text-sm text-[#f7f1ee] placeholder-[#d6c5c9]/40 focus:outline-none focus:border-[#e5c158]" placeholder="e.g., First weekend or a special date..." />
+            </div>
+          </div>
+
+          <!-- Next Year (with stylish inline When?) -->
+          <div class="choice-card rounded-2xl p-4" data-when="Next Year" data-needs-when="true">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-serif-luxury text-xl text-[#f9e7a8] font-semibold">Next Year</h3>
+                <p class="text-xs text-[#d6c5c9]/75 font-light">Proof that I’m already planning my future with you in it.</p>
+              </div>
+              <span class="w-5 h-5 rounded-full border border-[#e5c158]/50 flex items-center justify-center check-dot"></span>
+            </div>
+            <div class="expandable-when has-input">
+              <label class="block text-[11px] uppercase tracking-wider text-[#e8a598] mb-1.5">When next year do we make this memory?</label>
+              <input type="text" class="when-detail-input w-full rounded-xl bg-[#12040a]/90 border border-[#e5c158]/35 px-3.5 py-2.5 text-sm text-[#f7f1ee] placeholder-[#d6c5c9]/40 focus:outline-none focus:border-[#e5c158]" placeholder="e.g., Our anniversary or the very first week..." />
+            </div>
+          </div>
+
+          <!-- Surprise Me (with stylish inline When?) -->
+          <div class="choice-card rounded-2xl p-4" data-when="Surprise Me" data-needs-when="true">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-serif-luxury text-xl text-[#f9e7a8] font-semibold">Surprise Me ✨</h3>
+                <p class="text-xs text-[#d6c5c9]/75 font-light">Leave every detail in my hands—just be ready when I arrive.</p>
+              </div>
+              <span class="w-5 h-5 rounded-full border border-[#e5c158]/50 flex items-center justify-center check-dot"></span>
+            </div>
+            <div class="expandable-when has-input">
+              <label class="block text-[11px] uppercase tracking-wider text-[#e8a598] mb-1.5">When are you usually free so I can plan the perfect ambush?</label>
+              <input type="text" class="when-detail-input w-full rounded-xl bg-[#12040a]/90 border border-[#e5c158]/35 px-3.5 py-2.5 text-sm text-[#f7f1ee] placeholder-[#d6c5c9]/40 focus:outline-none focus:border-[#e5c158]" placeholder="e.g., Weekends after 6 PM or whenever you say..." />
+            </div>
+          </div>
+        </div>
+
+        <p id="when-error" class="text-xs text-[#e8a598] text-center mt-4 min-h-[18px]"></p>
+
+        <button id="to-where-btn" type="button" class="gold-btn w-full mt-3 py-3.5 rounded-full text-sm sm:text-base tracking-wider uppercase cursor-pointer">
+          Next: Choose Our Vibe →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 5: DESTINATION ("WHERE SHOULD WE GO?") SELECTOR                 -->
+    <!-- ===================================================================== -->
+    <section id="stage-5" class="stage flex-col items-center w-full">
+      <div class="luxury-glass rounded-3xl p-6 sm:p-9 w-full">
+        <div class="text-center mb-6">
+          <p class="uppercase tracking-[0.28em] text-[11px] text-[#e8a598] mb-2">Curating Your Evening</p>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl font-semibold gold-text-gradient leading-tight mb-2">
+            Where should we go?
+          </h2>
+          <p class="text-xs sm:text-sm text-[#d6c5c9]/80 font-light">
+            Pick the setting that matches your mood, Samirah.
+          </p>
+        </div>
+
+        <div id="where-options" class="space-y-3">
+          <!-- Fancy Restaurant -->
+          <div class="choice-card rounded-2xl p-4" data-where="Fancy Restaurant">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <span class="text-xl">🕯️</span>
+                <div>
+                  <h3 class="font-serif-luxury text-xl text-[#f9e7a8] font-semibold">Fancy Restaurant</h3>
+                  <p class="text-xs text-[#d6c5c9]/75 font-light">Candlelight, fine dining, and dressing to impress each other.</p>
+                </div>
+              </div>
+              <span class="w-5 h-5 rounded-full border border-[#e5c158]/50 flex items-center justify-center check-dot"></span>
+            </div>
+          </div>
+
+          <!-- Drive By -->
+          <div class="choice-card rounded-2xl p-4" data-where="Late-Night Drive By">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <span class="text-xl">🚘</span>
+                <div>
+                  <h3 class="font-serif-luxury text-xl text-[#f9e7a8] font-semibold">Drive By</h3>
+                  <p class="text-xs text-[#d6c5c9]/75 font-light">Windows down, our favorite playlist, city lights, and endless talks.</p>
+                </div>
+              </div>
+              <span class="w-5 h-5 rounded-full border border-[#e5c158]/50 flex items-center justify-center check-dot"></span>
+            </div>
+          </div>
+
+          <!-- Home Chilling -->
+          <div class="choice-card rounded-2xl p-4" data-where="Cozy Home Chilling">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <span class="text-xl">🥂</span>
+                <div>
+                  <h3 class="font-serif-luxury text-xl text-[#f9e7a8] font-semibold">Home Chilling</h3>
+                  <p class="text-xs text-[#d6c5c9]/75 font-light">Good food, cozy vibes, movies, and uninterrupted time just us two.</p>
+                </div>
+              </div>
+              <span class="w-5 h-5 rounded-full border border-[#e5c158]/50 flex items-center justify-center check-dot"></span>
+            </div>
+          </div>
+
+          <!-- Outing -->
+          <div class="choice-card rounded-2xl p-4" data-where="Special Outing">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <span class="text-xl">✨</span>
+                <div>
+                  <h3 class="font-serif-luxury text-xl text-[#f9e7a8] font-semibold">Outing</h3>
+                  <p class="text-xs text-[#d6c5c9]/75 font-light">An adventure out—making memories and laughing everywhere we go.</p>
+                </div>
+              </div>
+              <span class="w-5 h-5 rounded-full border border-[#e5c158]/50 flex items-center justify-center check-dot"></span>
+            </div>
+          </div>
+
+          <!-- Other (Custom Input) -->
+          <div class="choice-card rounded-2xl p-4" data-where="Other" data-custom-where="true">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <span class="text-xl">💫</span>
+                <div>
+                  <h3 class="font-serif-luxury text-xl text-[#f9e7a8] font-semibold">Other (Your Choice)</h3>
+                  <p class="text-xs text-[#d6c5c9]/75 font-light">Have a spot in mind? Name it and consider it done.</p>
+                </div>
+              </div>
+              <span class="w-5 h-5 rounded-full border border-[#e5c158]/50 flex items-center justify-center check-dot"></span>
+            </div>
+            <div class="expandable-when has-input">
+              <label class="block text-[11px] uppercase tracking-wider text-[#e8a598] mb-1.5">Where would you love to go?</label>
+              <input id="custom-where-input" type="text" class="w-full rounded-xl bg-[#12040a]/90 border border-[#e5c158]/35 px-3.5 py-2.5 text-sm text-[#f7f1ee] placeholder-[#d6c5c9]/40 focus:outline-none focus:border-[#e5c158]" placeholder="Type your dream spot here..." />
+            </div>
+          </div>
+        </div>
+
+        <p id="where-error" class="text-xs text-[#e8a598] text-center mt-4 min-h-[18px]"></p>
+
+        <div class="flex items-center gap-3 mt-3">
+          <button id="back-to-when-btn" type="button" class="px-5 py-3.5 rounded-full border border-[#e5c158]/30 text-xs uppercase tracking-wider text-[#d6c5c9] hover:text-[#f9e7a8] transition cursor-pointer">
+            ← Back
+          </button>
+          <button id="confirm-date-btn" type="button" class="gold-btn flex-1 py-3.5 rounded-full text-sm sm:text-base tracking-wider uppercase cursor-pointer">
+            Seal Our Date ✨
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 6: GOLDEN SHIMMERING VIP DATE PASS & DOWNLOAD / SHARE HUB       -->
+    <!-- ===================================================================== -->
+    <section id="stage-6" class="stage flex-col items-center w-full">
+      <!-- Metallic Golden Shimmering Card (3D Tilt Enabled) -->
+      <div id="vip-golden-card" class="golden-vip-card rounded-3xl p-6 sm:p-8 w-full relative overflow-hidden mb-5 select-none">
+        <!-- Embossed Crest & Header -->
+        <div class="text-center border-b border-[#fff3c4]/30 pb-4 mb-5 relative z-10">
+          <div class="w-11 h-11 rounded-full mx-auto mb-2.5 border border-[#fff3c4]/70 bg-[#241304]/70 flex items-center justify-center shadow-inner">
+            <span class="font-serif-luxury text-lg font-bold tracking-widest text-[#fff3c4]">S&amp;M</span>
+          </div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#1f1003]/70 border border-[#fff3c4]/50 text-[10px] uppercase tracking-[0.28em] text-[#fff6d1] mb-2">
+            Admit One • Exclusive Golden Pass
+          </span>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-[#fff9e2] drop-shadow-[0_2px_10px_rgba(36,18,2,0.85)]">
+            It’s a Date, Samirah ❤️
+          </h2>
+          <p class="text-xs text-[#fff3c4]/90 mt-1 font-light tracking-wide">
+            Reserved exclusively for the woman who holds my heart.
+          </p>
+        </div>
+
+        <!-- Card Details Grid -->
+        <div class="space-y-3 mb-5 relative z-10">
+          <div class="foil-pill flex items-center justify-between rounded-2xl px-4 py-3">
+            <span class="text-[11px] uppercase tracking-[0.2em] text-[#f9e7a8]/85">Guest of Honor</span>
+            <span class="font-serif-luxury text-xl font-bold text-[#fffbe8]">Samirah</span>
+          </div>
+
+          <div class="foil-pill flex flex-col rounded-2xl px-4 py-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-[0.2em] text-[#f9e7a8]/85">When</span>
+              <span id="summary-when" class="font-serif-luxury text-xl font-bold text-[#fffbe8]">—</span>
+            </div>
+            <p id="summary-when-note" class="text-xs text-[#fff3c4]/90 text-right mt-1 italic hidden"></p>
+          </div>
+
+          <div class="foil-pill flex items-center justify-between rounded-2xl px-4 py-3">
+            <span class="text-[11px] uppercase tracking-[0.2em] text-[#f9e7a8]/85">Destination</span>
+            <span id="summary-where" class="font-serif-luxury text-xl font-bold text-[#fffbe8] text-right">—</span>
+          </div>
+        </div>
+
+        <!-- Bottom Authentic Seal -->
+        <div class="flex items-center justify-between pt-3 border-t border-[#fff3c4]/25 text-[10px] uppercase tracking-[0.22em] text-[#fff3c4]/85 relative z-10">
+          <span>VIP Pass • No. 001</span>
+          <span>Forever Yours ✨</span>
+        </div>
+      </div>
+
+      <!-- Action Hub: Download Card, Share to WhatsApp & Add to Calendar -->
+      <div class="luxury-glass rounded-3xl p-5 sm:p-6 w-full space-y-3">
+        <button id="download-card-btn" type="button" class="gold-btn w-full py-3.5 px-5 rounded-full flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+          <span>Download Golden Card</span>
+        </button>
+
+        <button id="whatsapp-share-btn" type="button" class="w-full py-3.5 px-5 rounded-full border border-[#e5c158]/55 bg-[#260b16]/90 hover:bg-[#361020] text-[#f9e7a8] flex items-center justify-center gap-2.5 text-sm sm:text-base font-medium transition cursor-pointer">
+          <svg class="w-5 h-5 text-[#e5c158]" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>Send to My Love on WhatsApp</span>
+        </button>
+
+        <button id="calendar-add-btn" type="button" class="w-full py-3 px-5 rounded-full border border-[#e5c158]/30 bg-[#18060e]/80 hover:bg-[#260a16] text-[#d6c5c9] hover:text-[#f9e7a8] text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition cursor-pointer">
+          <svg class="w-4 h-4 text-[#e5c158]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Add to Calendar</span>
+        </button>
+
+        <p id="calendar-toast" class="text-xs text-[#e5c158] text-center min-h-[18px]"></p>
+
+        <div class="text-center pt-1">
+          <button id="edit-choices-btn" type="button" class="text-xs text-[#d6c5c9]/60 hover:text-[#f9e7a8] underline underline-offset-4 transition cursor-pointer">
+            Change my date choices
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. AMBIENT GOLDEN DUST PARTICLES (SUBTLE LUXURY ATMOSPHERE)
+       ========================================================================= */
+    (function initDustCanvas() {
+      const canvas = document.getElementById('dust-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticles() {
+        const count = Math.min(48, Math.floor((width * height) / 18000));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.9 + 0.5,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(Math.random() * 0.35 + 0.1),
+          alpha: Math.random() * 0.6 + 0.15,
+          pulse: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.pulse += 0.02;
+
+          if (p.y < -10) p.y = height + 10;
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.pulse));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 214, 123, ${currentAlpha.toFixed(3)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+
+      resize();
+      createParticles();
+      animate();
+    })();
+
+    /* =========================================================================
+       1B. INTERACTIVE FINGER-SLIDE & CURSOR STARDUST TRAIL + BURST ENGINE
+       ========================================================================= */
+    const trailEngine = (function initTrailCanvas() {
+      const canvas = document.getElementById('trail-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      const sparkles = [];
+      const ribbons = [];
+      let lastPointer = null;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function spawnStardust(x, y, count = 4, speedScale = 1, isGoldBurst = false) {
+        const colors = isGoldBurst
+          ? ['#fffbe6', '#f9e7a8', '#e5c158', '#ffd56b', '#e8a598']
+          : ['#fff8d6', '#f9e7a8', '#e5c158', '#e8a598'];
+
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (Math.random() * 2.4 + 0.4) * speedScale;
+          sparkles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (isGoldBurst ? 0.5 : 0.25),
+            size: isGoldBurst ? Math.random() * 4.5 + 1.8 : Math.random() * 3.1 + 1.1,
+            alpha: 1,
+            decay: isGoldBurst ? Math.random() * 0.016 + 0.012 : Math.random() * 0.028 + 0.02,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            star: Math.random() > 0.45,
+            rotation: Math.random() * Math.PI
+          });
+        }
+      }
+
+      function handlePointerMove(x, y) {
+        if (lastPointer) {
+          const dx = x - lastPointer.x;
+          const dy = y - lastPointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 2) {
+            ribbons.push({
+              x1: lastPointer.x,
+              y1: lastPointer.y,
+              x2: x,
+              y2: y,
+              alpha: 0.72,
+              width: Math.min(5, Math.max(1.8, dist * 0.14))
+            });
+            const steps = Math.min(5, Math.ceil(dist / 12));
+            for (let s = 0; s < steps; s++) {
+              const t = s / steps;
+              spawnStardust(
+                lastPointer.x + dx * t + (Math.random() - 0.5) * 6,
+                lastPointer.y + dy * t + (Math.random() - 0.5) * 6,
+                2,
+                0.75,
+                false
+              );
+            }
+          }
+        } else {
+          spawnStardust(x, y, 5, 0.9, false);
+        }
+        lastPointer = { x, y };
+      }
+
+      function drawFourPointStar(x, y, r, rot, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const radius = i % 2 === 0 ? r * 1.6 : r * 0.38;
+          const a = (i * Math.PI) / 4;
+          if (i === 0) ctx.moveTo(Math.cos(a) * radius, Math.sin(a) * radius);
+          else ctx.lineTo(Math.cos(a) * radius, Math.sin(a) * radius);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw velvety golden light ribbon segments
+        for (let i = ribbons.length - 1; i >= 0; i--) {
+          const seg = ribbons[i];
+          seg.alpha -= 0.032;
+          if (seg.alpha <= 0) {
+            ribbons.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(seg.x1, seg.y1);
+          ctx.lineTo(seg.x2, seg.y2);
+          ctx.strokeStyle = `rgba(249, 231, 168, ${seg.alpha.toFixed(3)})`;
+          ctx.lineWidth = seg.width * seg.alpha;
+          ctx.lineCap = 'round';
+          ctx.shadowColor = '#e5c158';
+          ctx.shadowBlur = 12;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw floating stardust sparkles
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const sp = sparkles[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vx *= 0.97;
+          sp.vy *= 0.97;
+          sp.rotation += 0.04;
+          sp.alpha -= sp.decay;
+
+          if (sp.alpha <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+
+          if (sp.star) {
+            drawFourPointStar(sp.x, sp.y, sp.size, sp.rotation, sp.color, sp.alpha);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, sp.alpha);
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+            ctx.fillStyle = sp.color;
+            ctx.shadowColor = sp.color;
+            ctx.shadowBlur = 8;
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        handlePointerMove(e.clientX, e.clientY);
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        lastPointer = null;
+      });
+
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          const t = e.touches[0];
+          lastPointer = { x: t.clientX, y: t.clientY };
+          spawnStardust(t.clientX, t.clientY, 10, 1.3, false);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          const t = e.touches[0];
+          handlePointerMove(t.clientX, t.clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        lastPointer = null;
+      }, { passive: true });
+
+      window.addEventListener('resize', resize);
+      resize();
+      loop();
+
+      return {
+        triggerExplosion(x, y) {
+          spawnStardust(x, y, 95, 4.4, true);
+        }
+      };
+    })();
+
+    /* =========================================================================
+       2. STAGE NAVIGATION HELPER
+       ========================================================================= */
+    function transitionToStage(fromId, toId, onAfterShow) {
+      const fromEl = document.getElementById(fromId);
+      const toEl = document.getElementById(toId);
+
+      fromEl.classList.remove('visible');
+      setTimeout(() => {
+        fromEl.classList.remove('active');
+        toEl.classList.add('active');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            toEl.classList.add('visible');
+            if (typeof onAfterShow === 'function') onAfterShow();
+          });
+        });
+      }, 480);
+    }
+
+    /* =========================================================================
+       3. STAGE 1: LUXURY GIFT BOX SHAKE, BURST & GOLDEN WIPER TRANSITION
+       ========================================================================= */
+    const giftTrigger = document.getElementById('gift-box-trigger');
+    const goldenWiper = document.getElementById('golden-wiper');
+    let giftOpened = false;
+
+    function openGiftBox() {
+      if (giftOpened) return;
+      giftOpened = true;
+
+      // Step 1: Dramatic anticipation shake
+      giftTrigger.classList.add('shaking');
+
+      // Step 2: Explosive burst of golden ribbons, shockwave & stardust
+      setTimeout(() => {
+        giftTrigger.classList.remove('shaking');
+        giftTrigger.classList.add('unwrapping');
+
+        const rect = giftTrigger.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        trailEngine.triggerExplosion(centerX, centerY);
+      }, 760);
+
+      // Step 3: Sweep golden silk wiper across screen and reveal Stage 2 cleanly
+      setTimeout(() => {
+        goldenWiper.classList.add('sweeping');
+      }, 1220);
+
+      setTimeout(() => {
+        const stage1 = document.getElementById('stage-1');
+        const stage2 = document.getElementById('stage-2');
+        stage1.classList.remove('active', 'visible');
+        stage2.classList.add('active', 'visible');
+      }, 1820);
+
+      setTimeout(() => {
+        goldenWiper.classList.remove('sweeping');
+      }, 2550);
+    }
+
+    giftTrigger.addEventListener('click', openGiftBox);
+    giftTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openGiftBox();
+      }
+    });
+
+    /* =========================================================================
+       4. STAGE 2: PLAYFUL DODGING "NO" BUTTON
+       ========================================================================= */
+    const noBtn = document.getElementById('no-btn');
+    const yesContinueBtn = document.getElementById('yes-continue-btn');
+    const dodgeArena = document.getElementById('dodge-arena');
+    const dodgeWhisper = document.getElementById('dodge-whisper');
+
+    const playfulLabels = [
+      "Nice try, Samirah 😉",
+      "Not an option!",
+      "Error 404: 'No' not found",
+      "Oops, too slow ❤️",
+      "You know you want to ✨",
+      "Wrong button, gorgeous!",
+      "Try the gold one 😘"
+    ];
+    let dodgeCount = 0;
+
+    function dodgeNoButton(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      dodgeCount++;
+
+      // Compute safe bounded offsets within the arena
+      const arenaRect = dodgeArena.getBoundingClientRect();
+      const maxOffsetX = Math.min(125, (arenaRect.width / 2) - 45);
+      const maxOffsetY = 65;
+
+      // Pick a distinct jump direction away from current spot
+      const signX = dodgeCount % 2 === 0 ? 1 : -1;
+      const randX = signX * (45 + Math.random() * Math.max(30, maxOffsetX - 45));
+      const randY = (Math.random() - 0.5) * 2 * maxOffsetY;
+
+      noBtn.style.transform = `translate(${randX.toFixed(0)}px, ${randY.toFixed(0)}px) rotate(${(Math.random() * 14 - 7).toFixed(1)}deg)`;
+      const label = playfulLabels[(dodgeCount - 1) % playfulLabels.length];
+      noBtn.textContent = label;
+      dodgeWhisper.textContent = "Nice try—only 'Yes' works around here.";
+    }
+
+    noBtn.addEventListener('mouseenter', dodgeNoButton);
+    noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+    noBtn.addEventListener('click', dodgeNoButton);
+
+    yesContinueBtn.addEventListener('click', () => {
+      transitionToStage('stage-2', 'stage-3', startKeyLockSequence);
+    });
+
+    /* =========================================================================
+       5. STAGE 3: THE LOCK & 3-KEY SHELL GAME (2ND OR 3RD KEY WINS)
+       ========================================================================= */
+    const keyInstruction = document.getElementById('key-instruction');
+    const keyFeedback = document.getElementById('key-feedback');
+    const padlockSvg = document.getElementById('padlock-svg');
+    const keySlots = Array.from(document.querySelectorAll('.key-slot'));
+    const keyCards = Array.from(document.querySelectorAll('.key-card'));
+
+    // Choose whether the winning key ends in slot index 1 (2nd key) or slot index 2 (3rd key)
+    const winningTargetSlot = Math.random() < 0.5 ? 1 : 2;
+    let canPickKey = false;
+    let keySequenceStarted = false;
+
+    // Track which key element is currently in which visual slot [slot0, slot1, slot2]
+    // Each key has a home index (0, 1, 2); we move it via translateX
+    let slotOrder = [0, 1, 2]; // index = visual slot, value = keyId
+
+    function renderSlotTransforms() {
+      const slotWidth = keySlots[0].getBoundingClientRect().width + (window.innerWidth >= 640 ? 20 : 12);
+      slotOrder.forEach((keyId, visualSlot) => {
+        const deltaSlots = visualSlot - keyId;
+        keySlots[keyId].style.transform = `translateX(${deltaSlots * slotWidth}px)`;
+      });
+    }
+
+    function swapVisualSlots(slotA, slotB) {
+      const temp = slotOrder[slotA];
+      slotOrder[slotA] = slotOrder[slotB];
+      slotOrder[slotB] = temp;
+      renderSlotTransforms();
+    }
+
+    function startKeyLockSequence() {
+      if (keySequenceStarted) return;
+      keySequenceStarted = true;
+
+      // The master key starts at keyId = 0 (first key), rises to lock the padlock, then rejoins
+      const masterKeyId = 0;
+      const masterCard = keyCards[masterKeyId];
+
+      keyInstruction.textContent = "Keep your eyes on the golden master key...";
+      masterCard.classList.add('key-glow');
+
+      // Step 1: Master key rises up to the padlock to lock it
+      setTimeout(() => {
+        keySlots[masterKeyId].style.transform = 'translate(95px, -115px) rotate(-18deg) scale(1.1)';
+        if (window.innerWidth < 400) {
+          keySlots[masterKeyId].style.transform = 'translate(78px, -110px) rotate(-18deg) scale(1.1)';
+        }
+      }, 650);
+
+      // Step 2: Key turns inside lock and drops back down to join the other 2
+      setTimeout(() => {
+        keySlots[masterKeyId].style.transform = 'translate(0px, 0px) rotate(0deg) scale(1)';
+      }, 1850);
+
+      // Step 3: Glow fades so all 3 keys look identical, then shuffle begins
+      setTimeout(() => {
+        masterCard.classList.remove('key-glow');
+        keyInstruction.textContent = "Shuffling... follow the key that locked my heart ✨";
+      }, 2450);
+
+      // Perform a sequence of smooth swaps that deterministically lands masterKeyId (0) in winningTargetSlot (1 or 2)
+      const swaps = winningTargetSlot === 1
+        ? [[0, 2], [2, 1], [0, 2], [1, 2], [2, 1]] // ends with 0 at index 1 (2nd position)
+        : [[0, 1], [1, 2], [0, 1], [2, 0], [0, 2]]; // ends with 0 at index 2 (3rd position)
+
+      swaps.forEach(([a, b], idx) => {
+        setTimeout(() => {
+          swapVisualSlots(a, b);
+        }, 2800 + idx * 540);
+      });
+
+      // Enable selection after swaps complete
+      setTimeout(() => {
+        canPickKey = true;
+        keyInstruction.textContent = "Which key unlocks the door to our date?";
+        keyCards.forEach((card, idx) => {
+          card.classList.add('selectable');
+          card.style.cursor = 'pointer';
+          // Update visual Roman numeral labels left-to-right
+          const visualIndex = slotOrder.indexOf(idx);
+          const roman = ['Key I', 'Key II', 'Key III'][visualIndex];
+          card.querySelector('.key-label').textContent = roman;
+        });
+      }, 2800 + swaps.length * 540 + 250);
+    }
+
+    keyCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        if (!canPickKey) return;
+        const pickedKeyId = Number(card.dataset.keyId);
+
+        if (pickedKeyId === 0) {
+          // Correct Key! (Located in either 2nd or 3rd position)
+          canPickKey = false;
+          keyFeedback.textContent = "";
+          keyInstruction.textContent = "You found the key to my heart...";
+          card.classList.add('key-glow');
+
+          // Fly key up to lock & unlock
+          const currentVisualSlot = slotOrder.indexOf(0);
+          const offsetX = currentVisualSlot === 1 ? 0 : -90;
+          keySlots[0].style.transform = `translate(${offsetX}px, -115px) rotate(12deg) scale(1.12)`;
+
+          setTimeout(() => {
+            padlockSvg.classList.add('lock-unlocked');
+          }, 550);
+
+          // Trigger Grand Opening Double-Door Transition
+          setTimeout(() => {
+            const doorOverlay = document.getElementById('door-overlay');
+            doorOverlay.classList.add('active');
+
+            // Instantly swap underlying stages behind closed doors
+            document.getElementById('stage-3').classList.remove('active', 'visible');
+            const stage4 = document.getElementById('stage-4');
+            stage4.classList.add('active', 'visible');
+
+            // Swing doors open smoothly
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                doorOverlay.classList.add('open');
+              });
+            });
+
+            setTimeout(() => {
+              doorOverlay.classList.remove('active', 'open');
+            }, 1550);
+          }, 1250);
+        } else {
+          // Wrong Key — gentle shake & sweet hint
+          card.classList.remove('shake-wrong');
+          void card.offsetWidth;
+          card.classList.add('shake-wrong');
+          keyFeedback.textContent = "Not quite, gorgeous—try another key ✨";
+        }
+      });
+    });
+
+    /* =========================================================================
+       6. STAGE 4 & 5: DATE TIMING & DESTINATION SELECTION
+       ========================================================================= */
+    const state = {
+      when: '',
+      whenDetail: '',
+      where: '',
+      whereCustom: ''
+    };
+
+    const whenCards = document.querySelectorAll('#when-options .choice-card');
+    const whenError = document.getElementById('when-error');
+    const toWhereBtn = document.getElementById('to-where-btn');
+
+    function updateRadioDots(cards, selectedCard) {
+      cards.forEach((c) => {
+        const dot = c.querySelector('.check-dot');
+        if (c === selectedCard) {
+          c.classList.add('selected');
+          dot.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-[#e5c158] block"></span>';
+          dot.style.borderColor = '#e5c158';
+        } else {
+          c.classList.remove('selected');
+          dot.innerHTML = '';
+          dot.style.borderColor = 'rgba(229, 193, 88, 0.5)';
+        }
+      });
+    }
+
+    whenCards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        // Avoid collapsing if tapping directly inside input
+        updateRadioDots(whenCards, card);
+        state.when = card.dataset.when;
+        whenError.textContent = '';
+
+        const input = card.querySelector('.when-detail-input');
+        if (input && e.target !== input) {
+          setTimeout(() => input.focus(), 120);
+        }
+      });
+    });
+
+    toWhereBtn.addEventListener('click', () => {
+      if (!state.when) {
+        whenError.textContent = "Pick when you'd love to go first, Samirah ✨";
+        return;
+      }
+      const selectedCard = document.querySelector('#when-options .choice-card.selected');
+      const detailInput = selectedCard ? selectedCard.querySelector('.when-detail-input') : null;
+      state.whenDetail = detailInput ? detailInput.value.trim() : '';
+
+      transitionToStage('stage-4', 'stage-5');
+    });
+
+    // Stage 5: Destination Options
+    const whereCards = document.querySelectorAll('#where-options .choice-card');
+    const whereError = document.getElementById('where-error');
+    const customWhereInput = document.getElementById('custom-where-input');
+    const backToWhenBtn = document.getElementById('back-to-when-btn');
+    const confirmDateBtn = document.getElementById('confirm-date-btn');
+
+    whereCards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        updateRadioDots(whereCards, card);
+        state.where = card.dataset.where;
+        whereError.textContent = '';
+
+        if (card.dataset.customWhere === 'true' && e.target !== customWhereInput) {
+          setTimeout(() => customWhereInput.focus(), 120);
+        }
+      });
+    });
+
+    backToWhenBtn.addEventListener('click', () => {
+      transitionToStage('stage-5', 'stage-4');
+    });
+
+    confirmDateBtn.addEventListener('click', () => {
+      if (!state.where) {
+        whereError.textContent = "Choose where I should take you, love ❤️";
+        return;
+      }
+      if (state.where === 'Other') {
+        const customVal = customWhereInput.value.trim();
+        if (!customVal) {
+          whereError.textContent = "Type your dream spot in the box above ✨";
+          customWhereInput.focus();
+          return;
+        }
+        state.whereCustom = customVal;
+      } else {
+        state.whereCustom = '';
+      }
+
+      populateSummaryPass();
+      transitionToStage('stage-5', 'stage-6');
+    });
+
+    /* =========================================================================
+       7. STAGE 6: VIP PASS SUMMARY, 3D CARD TILT, DOWNLOAD PNG, WHATSAPP & ICS
+       ========================================================================= */
+    function populateSummaryPass() {
+      document.getElementById('summary-when').textContent = state.when;
+      const noteEl = document.getElementById('summary-when-note');
+      if (state.whenDetail) {
+        noteEl.textContent = `"${state.whenDetail}"`;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.classList.add('hidden');
+      }
+
+      const finalDestination = state.where === 'Other' ? state.whereCustom : state.where;
+      document.getElementById('summary-where').textContent = finalDestination;
+    }
+
+    // Subtle 3D Interactive Tilt on the Golden VIP Card
+    const vipCard = document.getElementById('vip-golden-card');
+    vipCard.addEventListener('mousemove', (e) => {
+      const rect = vipCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      vipCard.style.transform = `perspective(900px) rotateY(${(x * 11).toFixed(2)}deg) rotateX(${(-y * 11).toFixed(2)}deg)`;
+    });
+    vipCard.addEventListener('mouseleave', () => {
+      vipCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+    });
+
+    // High-Resolution Golden Shimmering Card PNG Generator & Download
+    document.getElementById('download-card-btn').addEventListener('click', () => {
+      const finalDestination = state.where === 'Other' ? state.whereCustom : state.where;
+      const whenFull = state.whenDetail ? `${state.when} — ${state.whenDetail}` : state.when;
+
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1350;
+      const g = c.getContext('2d');
+
+      // Deep velvet outer backdrop
+      g.fillStyle = '#0d0408';
+      g.fillRect(0, 0, c.width, c.height);
+
+      // Rounded card path helper
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      // Metallic Gold Foil Card Surface
+      g.save();
+      roundRectPath(g, 60, 60, 960, 1230, 48);
+      const foilGrad = g.createLinearGradient(60, 60, 1020, 1290);
+      foilGrad.addColorStop(0, '#3a2207');
+      foilGrad.addColorStop(0.25, '#7c5314');
+      foilGrad.addColorStop(0.5, '#c99736');
+      foilGrad.addColorStop(0.75, '#754d11');
+      foilGrad.addColorStop(1, '#2a1704');
+      g.fillStyle = foilGrad;
+      g.fill();
+
+      // Diagonal Shimmer Highlight Across Card
+      g.clip();
+      const shimmerGrad = g.createLinearGradient(120, 0, 960, 1350);
+      shimmerGrad.addColorStop(0, 'rgba(255, 250, 224, 0)');
+      shimmerGrad.addColorStop(0.45, 'rgba(255, 250, 224, 0.08)');
+      shimmerGrad.addColorStop(0.5, 'rgba(255, 253, 238, 0.36)');
+      shimmerGrad.addColorStop(0.55, 'rgba(255, 250, 224, 0.08)');
+      shimmerGrad.addColorStop(1, 'rgba(255, 250, 224, 0)');
+      g.fillStyle = shimmerGrad;
+      g.fillRect(60, 60, 960, 1230);
+      g.restore();
+
+      // Outer & Inner Embossed Gold Filigree Borders
+      roundRectPath(g, 60, 60, 960, 1230, 48);
+      g.lineWidth = 4;
+      g.strokeStyle = 'rgba(255, 243, 196, 0.85)';
+      g.stroke();
+
+      roundRectPath(g, 88, 88, 904, 1174, 34);
+      g.lineWidth = 1.5;
+      g.strokeStyle = 'rgba(255, 243, 196, 0.48)';
+      g.stroke();
+
+      // Monogram Crest Circle
+      g.beginPath();
+      g.arc(540, 205, 54, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(28, 15, 3, 0.72)';
+      g.fill();
+      g.lineWidth = 2.5;
+      g.strokeStyle = '#fff3c4';
+      g.stroke();
+
+      g.fillStyle = '#fff5ce';
+      g.font = '700 34px Georgia, serif';
+      g.textAlign = 'center';
+      g.fillText('S & M', 540, 217);
+
+      // Subtitle Badge
+      g.fillStyle = '#fff2c2';
+      g.font = '600 22px sans-serif';
+      g.fillText('ADMIT ONE  •  EXCLUSIVE GOLDEN DATE PASS', 540, 315);
+
+      // Main Title
+      g.fillStyle = '#fffbe8';
+      g.font = 'italic 700 66px Georgia, serif';
+      g.fillText("It's a Date, Samirah ❤️", 540, 405);
+
+      g.fillStyle = 'rgba(255, 243, 196, 0.9)';
+      g.font = '300 26px sans-serif';
+      g.fillText('Reserved exclusively for the woman who holds my heart.', 540, 458);
+
+      // Divider Line
+      g.beginPath();
+      g.moveTo(150, 510);
+      g.lineTo(930, 510);
+      g.strokeStyle = 'rgba(255, 243, 196, 0.38)';
+      g.lineWidth = 1.5;
+      g.stroke();
+
+      // Detail Rows Helper
+      function drawDetailBox(yPos, label, value) {
+        roundRectPath(g, 130, yPos, 820, 155, 26);
+        g.fillStyle = 'rgba(22, 11, 2, 0.62)';
+        g.fill();
+        g.lineWidth = 1.5;
+        g.strokeStyle = 'rgba(255, 240, 182, 0.42)';
+        g.stroke();
+
+        g.textAlign = 'left';
+        g.fillStyle = '#f9e7a8';
+        g.font = '600 21px sans-serif';
+        g.fillText(label.toUpperCase(), 170, yPos + 54);
+
+        g.fillStyle = '#fffbe8';
+        g.font = '700 38px Georgia, serif';
+        const displayVal = value.length > 32 ? value.slice(0, 30) + '…' : value;
+        g.fillText(displayVal, 170, yPos + 114);
+      }
+
+      drawDetailBox(560, 'Guest of Honor', 'Samirah');
+      drawDetailBox(745, 'When', whenFull);
+      drawDetailBox(930, 'Destination', finalDestination);
+
+      // Footer Seal
+      g.textAlign = 'center';
+      g.fillStyle = 'rgba(255, 243, 196, 0.85)';
+      g.font = '600 21px sans-serif';
+      g.fillText('VIP PASS NO. 001   •   FOREVER YOURS ✨', 540, 1185);
+
+      // Trigger PNG Download
+      const link = document.createElement('a');
+      link.download = 'Samirah_VIP_Date_Pass.png';
+      link.href = c.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const toast = document.getElementById('calendar-toast');
+      toast.textContent = 'Golden VIP Date Pass downloaded to your device ✨';
+    });
+
+    // WhatsApp Direct Share to 0706181234 (International: 254706181234)
+    document.getElementById('whatsapp-share-btn').addEventListener('click', () => {
+      const finalDestination = state.where === 'Other' ? state.whereCustom : state.where;
+      const whenFull = state.whenDetail ? `${state.when} (${state.whenDetail})` : state.when;
+
+      const message =
+        `Hey my love ❤️✨\n\n` +
+        `I just opened your surprise and my answer is YES! 🥰\n\n` +
+        `📅 *When:* ${whenFull}\n` +
+        `📍 *Where:* ${finalDestination}\n\n` +
+        `Can't wait for our date! — Samirah 💫`;
+
+      const encodedMsg = encodeURIComponent(message);
+      const whatsappUrl = `https://wa.me/254706181234?text=${encodedMsg}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // Add to Calendar (.ics download compatible with iOS, Android, Google & Apple Calendar)
+    document.getElementById('calendar-add-btn').addEventListener('click', () => {
+      const finalDestination = state.where === 'Other' ? state.whereCustom : state.where;
+      const whenFull = state.whenDetail ? `${state.when} (${state.whenDetail})` : state.when;
+
+      const startDate = new Date();
+      if (state.when === 'Tomorrow') {
+        startDate.setDate(startDate.getDate() + 1);
+      } else if (state.when === 'Next Week') {
+        startDate.setDate(startDate.getDate() + 7);
+      } else if (state.when === 'Next Month') {
+        startDate.setMonth(startDate.getMonth() + 1);
+      } else if (state.when === 'Next Year') {
+        startDate.setFullYear(startDate.getFullYear() + 1);
+      }
+      // Set default evening date time 7:00 PM - 10:00 PM
+      startDate.setHours(19, 0, 0, 0);
+      const endDate = new Date(startDate.getTime() + 3 * 60 * 60 * 1000);
+
+      const formatICSDate = (d) =>
+        d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//For Samirah//Exclusive Date Invitation//EN',
+        'BEGIN:VEVENT',
+        `UID:samirah-date-${Date.now()}@exclusive-invite`,
+        `DTSTAMP:${formatICSDate(new Date())}`,
+        `DTSTART:${formatICSDate(startDate)}`,
+        `DTEND:${formatICSDate(endDate)}`,
+        'SUMMARY:Date Night with My Love ❤️',
+        `LOCATION:${finalDestination}`,
+        `DESCRIPTION:Exclusive Date for Samirah. Timing: ${whenFull}. Spot: ${finalDestination}.`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Samirah-Date-Night.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      const toast = document.getElementById('calendar-toast');
+      toast.textContent = 'Calendar invite saved! Open it to add to your calendar ✨';
+    });
+
+    // Edit choices link
+    document.getElementById('edit-choices-btn').addEventListener('click', () => {
+      transitionToStage('stage-6', 'stage-4');
+    });
+  </script>
+</body>
+</html>
